@@ -1,0 +1,915 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Onder";
+  src: url("./assets/onder.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@theme {
+  --font-onest: "Onest", sans-serif;
+  --font-roboto: "Roboto", sans-serif;
+  --font-onder: "Onder", sans-serif;
+  --color-page: #1c1c1c;
+  --color-panel: #2b2b2b;
+  --color-accent: #57a38d;
+  --color-muted: #b8b8b8;
+  --color-car-white: #f0f2fa;
+  --color-car-gray: #acacb0;
+  --color-car-dark-green: #003432;
+  --color-trims-accent: #53a089;
+  --color-trims-card: #404040;
+  --color-offer-checkbox: #8c8c8c;
+  --color-offer-badge: #4cb8a8;
+  --color-offer-glow-start: #1d4f46;
+  --color-offer-glow-middle: #2e8170;
+  --color-offer-glow-light: #409483;
+  --color-offer-glow-end: #329985;
+}
+
+@layer components {
+  /* Общие стили и путь к странице */
+  .car-page {
+    @apply bg-page font-onest text-white;
+  }
+
+  .car-page__content {
+    @apply mx-auto max-w-[1192px] px-4;
+  }
+
+  .page-path {
+    @apply py-[19px] text-sm leading-[18px] font-normal;
+
+    @variant xl {
+      @apply pt-10 pb-[33px] text-base leading-[20px];
+    }
+  }
+
+  .page-path__list,
+  .page-path__current {
+    @apply flex items-center gap-2;
+  }
+
+  .page-path__separator {
+    @apply size-2 shrink-0 rounded-full bg-accent;
+  }
+
+  /* Обзор автомобиля */
+
+  .car-overview {
+    @apply grid max-w-[568px] gap-6;
+
+    @variant lg {
+      @apply max-w-none grid-cols-2;
+    }
+  }
+
+  .car-overview__photo {
+    @apply relative aspect-[343/242] w-full self-start bg-cover bg-no-repeat;
+    background-image: url("./assets/car-background-mobile.png");
+
+    @variant lg {
+      @apply aspect-[568/416];
+      background-image: url("./assets/car-background-desktop.png");
+    }
+  }
+
+  .car-overview__photo img {
+    @apply absolute left-0 w-full;
+    top: calc(100% * 31 / 242);
+
+    @variant lg {
+      top: calc(100% * 58 / 416);
+    }
+  }
+
+  .car-overview__details {
+    @apply rounded-xl bg-panel py-4 ps-4 pe-[15px];
+
+    @variant lg {
+      @apply pt-5 px-7;
+    }
+  }
+
+  .car-overview__title {
+    @apply sr-only;
+
+    @variant lg {
+      @apply not-sr-only text-[32px] leading-8 font-bold;
+    }
+  }
+
+  .car-overview__specs {
+    @apply gap-x-3 gap-y-4;
+
+    @variant lg {
+      @apply mt-5 gap-x-6 gap-y-3;
+    }
+  }
+
+  .car-overview__spec {
+    @apply relative flex flex-col justify-center gap-1 rounded-xl bg-page py-1 ps-9 pe-2;
+    @apply text-sm leading-[18px] font-normal;
+
+    @variant lg {
+      @apply gap-0.5 py-[5px] ps-12;
+    }
+  }
+
+  .car-overview__spec:nth-child(n + 3) {
+    @apply py-2;
+
+    @variant lg {
+      @apply py-[5px] ps-[52px];
+    }
+  }
+
+  .car-overview__spec-icon {
+    @apply absolute left-2 top-1/2 size-5 -translate-y-1/2;
+
+    @variant lg {
+      @apply size-8;
+    }
+  }
+
+  .car-overview__spec dt {
+    @apply text-muted;
+  }
+
+  .car-overview__spec dd {
+    @apply order-first;
+
+    @variant lg {
+      @apply text-base leading-[20px];
+    }
+  }
+
+  .car-overview__swatches {
+    @apply mt-5 flex gap-2.5;
+
+    @variant lg {
+      @apply mt-6 gap-3;
+    }
+  }
+
+  .car-overview__color {
+    @apply block h-11 cursor-pointer;
+  }
+
+  .car-overview__swatch {
+    @apply block h-[25px] w-[43px] rounded-sm;
+
+    @variant lg {
+      @apply h-[23px] w-[49px] rounded-xs;
+    }
+  }
+
+  .car-overview__color input:focus-visible + .car-overview__swatch {
+    outline: 2px solid white;
+    outline-offset: 2px;
+  }
+
+  .car-overview__pricing {
+    @apply -mt-[3px] flex flex-col gap-4 font-medium;
+
+    @variant lg {
+      @apply relative top-px mt-1 flex-row flex-wrap items-start justify-between gap-x-3;
+    }
+  }
+
+  .car-overview__prices {
+    @apply grid gap-[5px];
+
+    @variant lg {
+      @apply gap-2;
+    }
+  }
+
+  .car-overview__old-price {
+    @apply text-sm/[18px] font-normal text-white/70;
+
+    @variant lg {
+      @apply text-xl/6 font-medium;
+    }
+  }
+
+  .car-overview__current-price {
+    @apply text-xl/6;
+
+    @variant lg {
+      @apply text-[32px]/9;
+    }
+  }
+
+  .car-overview__credit-link {
+    @apply -my-[13px] py-[13px] text-sm/[18px];
+
+    @variant lg {
+      @apply -my-[11px] py-[11px] text-lg/[22px];
+      text-underline-position: from-font;
+    }
+  }
+
+  .car-overview__offer-link {
+    @apply hidden;
+
+    @variant lg {
+      @apply -ms-[5px] mt-[25px] block rounded-xl bg-accent px-6 py-3;
+      @apply text-center text-[17px]/[21px] font-semibold text-white;
+      @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+    }
+  }
+
+  /* Выгоды при покупке */
+
+  .car-benefits {
+    @apply mt-[81px];
+
+    @variant lg {
+      @apply mt-10;
+    }
+  }
+
+  .car-benefits__list {
+    @apply -me-4 grid grid-flow-col auto-cols-[225px] gap-3 overflow-x-auto pe-4;
+    @apply focus-visible:outline-2 focus-visible:outline-white;
+
+    @variant lg {
+      @apply me-0 grid-flow-row grid-cols-3 gap-4 overflow-visible pe-0;
+    }
+
+    @variant xl {
+      @apply grid-cols-[377px_376px_377px];
+    }
+  }
+
+  .car-benefits__card {
+    @apply flex min-h-[51px] items-center gap-3 rounded-xl bg-panel px-3 py-1;
+    @apply scroll-mt-4 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white;
+
+    @variant lg {
+      @apply min-h-[71px] gap-[15px];
+    }
+  }
+
+  .car-benefits__image {
+    @apply max-h-[63px] shrink-0 object-contain;
+
+    @variant max-lg {
+      @apply size-[43px];
+    }
+  }
+
+  .car-benefits__image--credit {
+    @variant max-lg {
+      @apply w-[49px] px-0.5 pb-0.5;
+    }
+  }
+
+  .car-benefits__text {
+    @apply grid gap-1.5 text-sm/[18px];
+
+    @variant lg {
+      @apply text-xl/5;
+    }
+  }
+
+  .car-benefits__amount {
+    @apply font-medium;
+
+    @variant lg {
+      @apply leading-7;
+    }
+  }
+
+  .car-benefits__indicator {
+    @apply ms-auto mt-[0.5px] size-6 shrink-0 self-start;
+
+    @variant lg {
+      @apply mt-0 size-10 self-center;
+    }
+  }
+
+  /* Вкладки */
+
+  .car-tabs {
+    @apply mt-[52px];
+
+    @variant lg {
+      @apply mt-[60px];
+    }
+  }
+
+  .car-tabs__list {
+    @apply grid grid-cols-2 gap-3;
+
+    @variant lg {
+      @apply gap-6;
+    }
+  }
+
+  .car-tabs__tab {
+    @apply cursor-pointer rounded-lg bg-panel px-3 py-4 text-center text-sm/[18px] font-medium;
+    @apply min-[375px]:px-5;
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+
+    @variant lg {
+      @apply text-2xl/7;
+    }
+  }
+
+  .car-tabs__tab[aria-selected="true"] {
+    @apply bg-accent/40;
+  }
+
+  /* Таблица характеристик */
+
+  .car-specs {
+    @apply mt-8 w-full border-separate border-spacing-0;
+  }
+
+  .car-specs thead th {
+    @apply pb-4 text-left text-[15px]/[19px] font-bold text-white/[72%];
+    @apply lg:pb-6 lg:text-xl/6;
+  }
+
+  .car-specs thead th:last-child {
+    @apply text-right whitespace-nowrap;
+  }
+
+  .car-specs tbody :is(th, td) {
+    @apply border-b border-white/50 pt-2 pb-[7.5px] align-middle;
+    @apply text-[15px]/[19px] font-medium text-white/[72%] lg:text-xl/6;
+  }
+
+  .car-specs tbody th {
+    @apply text-left;
+  }
+
+  .car-specs tbody td {
+    @apply text-right;
+  }
+
+  .car-specs tbody tr + tr :is(th, td) {
+    @apply pt-5;
+  }
+
+  .car-specs tbody tr:nth-child(n + 8) :is(th, td) {
+    @apply lg:pt-[20.5px];
+  }
+
+  .car-specs tbody tr:is(:nth-child(11), :nth-child(12)) :is(th, td) {
+    @apply lg:pt-[26.5px];
+  }
+
+  /* Комплектации */
+
+  .car-trims {
+    @apply mt-4;
+
+    @variant lg {
+      @apply mt-8;
+    }
+  }
+
+  .car-trims__summary {
+    @apply relative grid cursor-pointer list-none gap-2 rounded-2xl bg-panel p-3 text-sm/[18px];
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+
+    @variant lg {
+      @apply gap-[13px] rounded-[20px] p-5 pe-[66px] text-muted;
+    }
+
+    @variant xl {
+      @apply -ms-px;
+    }
+  }
+
+  .car-trims__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .car-trims__engine {
+    @apply flex min-h-[26px] items-start ps-1 pe-[46px];
+    @apply text-[17px]/[21px] font-bold text-trims-accent;
+
+    @variant lg {
+      @apply min-h-0 items-center px-0 text-2xl/7 font-semibold text-white/[72%];
+    }
+  }
+
+  .car-trims__summary::after {
+    content: "";
+    @apply pointer-events-none absolute end-3 top-3 h-[26px] w-[38px] bg-center bg-no-repeat;
+    background-image: url("./assets/trims-chevron-mobile.svg");
+    background-size: 16px auto;
+
+    @variant lg {
+      @apply end-5 top-1/2 size-[34px] -translate-y-1/2;
+      background-image: url("./assets/trims-chevron-desktop.svg");
+      background-size: contain;
+    }
+  }
+
+  .car-trims:not([open]) > .car-trims__summary::after {
+    @apply -rotate-90;
+  }
+
+  .car-trims__list {
+    @apply mt-5 grid gap-5 lg:mt-8 lg:gap-6 xl:-ms-px;
+  }
+
+  .car-trims__card {
+    @apply grid rounded-2xl bg-panel p-3;
+
+    @variant lg {
+      @apply items-center rounded-xl bg-trims-card py-2;
+      grid-template-columns:
+        minmax(0, 300fr) minmax(0, 365fr)
+        minmax(0, 216fr) minmax(0, 256fr);
+    }
+  }
+
+  .car-trims__version {
+    @apply relative flex min-h-[26px] cursor-pointer items-center pe-[46px];
+    @apply text-left text-base/5 font-medium;
+
+    @variant lg {
+      @apply min-h-[37px] w-[213px] max-w-full pe-7 text-xl/6 text-white/[72%];
+    }
+  }
+
+  .car-trims__version::after {
+    content: "";
+    @apply pointer-events-none absolute end-0 top-1/2 h-[26px] w-[38px] -translate-y-1/2;
+    @apply bg-center bg-no-repeat;
+    background-image: url("./assets/trims-chevron-mobile.svg");
+    background-size: 16px auto;
+
+    @variant lg {
+      @apply -mt-0.5 size-5;
+      background-image: url("./assets/trims-chevron-desktop.svg");
+      background-size: contain;
+    }
+  }
+
+  .car-trims__version[aria-expanded="true"]::after {
+    @apply lg:rotate-180;
+  }
+
+  .car-trims__prices {
+    @apply mt-[15px] flex flex-wrap items-center justify-between gap-x-2 gap-y-1;
+
+    @variant lg {
+      @apply mt-0 grid gap-0;
+      grid-template-columns: minmax(0, 166.5fr) minmax(0, 198.5fr);
+    }
+  }
+
+  .car-trims__old-price {
+    @apply text-base/5 font-normal text-white/70 lg:text-xl/7 lg:text-white/[72%];
+  }
+
+  .car-trims__current-price {
+    @apply text-lg/5 font-medium text-accent lg:text-xl/7 lg:font-normal;
+  }
+
+  .car-trims__monthly {
+    @apply mt-4 text-sm/[18px] font-semibold lg:mt-0 lg:text-xl/7 lg:font-normal;
+  }
+
+  .car-trims__credit-link {
+    @apply mt-4 rounded-xl bg-trims-accent px-6 py-3 text-center text-base/5 font-semibold;
+    @apply lg:mt-0 lg:bg-accent lg:py-2 lg:text-[17px]/[21px];
+  }
+
+  .car-trims__version,
+  .car-trims__credit-link {
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+  }
+
+  .car-trims__equipment {
+    @apply mt-4 min-w-0 pb-3.5 lg:mt-3 lg:pb-[30px];
+  }
+
+  .car-trims__equipment-title {
+    @apply text-base/[22px] font-medium;
+  }
+
+  .car-trims__equipment-groups {
+    @apply mt-4 grid gap-y-6 lg:mt-6 lg:gap-y-8;
+
+    @variant lg {
+      grid-template-columns: minmax(0, 259fr) minmax(0, 274fr) minmax(0, 274fr);
+      column-gap: calc(100% * 165 / 1137);
+    }
+  }
+
+  .car-trims__equipment-group:first-child {
+    @apply max-lg:pe-px;
+  }
+
+  .car-trims__group-title {
+    @apply text-xs/4 font-semibold;
+  }
+
+  .car-trims__feature-list {
+    @apply mt-5 list-none text-xs/4 font-medium;
+  }
+
+  .car-trims__feature-list > li::before {
+    content: "•" / "";
+    @apply float-left;
+  }
+
+  .car-trims__feature-list--indented {
+    @apply ps-[18px];
+  }
+
+  .car-trims__feature-list--indented > li {
+    @apply relative;
+  }
+
+  .car-trims__feature-list--indented > li::after {
+    content: "•" / "";
+    @apply absolute -start-[11px] top-0;
+  }
+
+  /* Автомобили в наличии */
+
+  .car-inventory {
+    @apply mt-[88px];
+  }
+
+  .car-inventory__title {
+    @apply font-onder text-base/5 font-normal;
+  }
+
+  .car-inventory__list {
+    @apply mt-6 grid grid-cols-2 gap-6 min-[1192px]:grid-cols-4;
+  }
+
+  .car-inventory__photo {
+    @apply col-start-1 row-start-1 h-auto w-full;
+  }
+
+  .car-inventory__card {
+    @apply grid grid-cols-1 grid-rows-[auto_1fr] rounded-xl bg-panel;
+  }
+
+  .car-inventory__card::after {
+    content: "";
+    @apply col-start-1 row-start-1 h-1.5 w-1/4 justify-self-start self-end bg-trims-accent;
+  }
+
+  .car-inventory__card:nth-child(2)::after {
+    @apply ms-[25%];
+  }
+
+  .car-inventory__card:nth-child(3)::after {
+    @apply ms-[50%];
+  }
+
+  .car-inventory__card:nth-child(4)::after {
+    @apply ms-[75%];
+  }
+
+  .car-inventory__body {
+    @apply col-start-1 row-start-2 px-3 py-5;
+  }
+
+  .car-inventory__name {
+    @apply text-[28px]/8 font-bold;
+  }
+
+  .car-inventory__details {
+    @apply mt-2 text-base/[22px] font-medium text-white/40;
+  }
+
+  .car-inventory__price {
+    @apply mt-4 font-roboto text-2xl/7 font-bold;
+  }
+
+  .car-inventory__payment {
+    @apply mt-2 block w-fit text-sm/5 font-semibold;
+  }
+
+  .car-inventory__credit-link {
+    @apply mt-6 block rounded-xl bg-trims-accent px-6 py-3;
+    @apply text-center font-roboto text-lg/[22px] font-semibold;
+  }
+
+  .car-inventory__payment,
+  .car-inventory__credit-link {
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+  }
+
+  /* Форма заявки и промокарточка */
+
+  .car-offer {
+    @apply mt-10 lg:mt-[105px];
+  }
+
+  .car-offer__title {
+    @apply ms-px font-onder text-base/7 font-normal lg:ms-0 lg:leading-5;
+  }
+
+  .car-offer__layout {
+    @apply mt-5 grid gap-6 lg:mt-7;
+
+    @variant lg {
+      grid-template-columns: minmax(0, 667fr) minmax(0, 469fr);
+    }
+  }
+
+  .car-offer__form-panel {
+    @apply -me-px rounded-2xl bg-panel px-3 pt-4 pb-[34px];
+    @apply lg:me-0 lg:p-7;
+  }
+
+  .car-offer__subtitle {
+    @apply max-w-[232px] text-xl/6 font-semibold max-lg:translate-y-[1px];
+    @apply lg:max-w-none lg:text-[28px]/8;
+  }
+
+  .car-offer__description {
+    @apply mt-3 text-sm/[18px] font-normal lg:mt-4 lg:text-lg/[22px];
+  }
+
+  .car-offer__form {
+    @apply mt-[21px] lg:mt-[26px];
+  }
+
+  .car-offer__input {
+    @apply block w-full rounded-xl bg-page px-3 py-2.5;
+    @apply text-sm/[18px] font-medium placeholder:text-white/60;
+    @apply lg:px-5 lg:py-4 lg:text-base/5;
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+  }
+
+  .car-offer__input ~ .car-offer__input {
+    @apply mt-4;
+  }
+
+  .car-offer__consent {
+    @apply mt-5 flex min-h-6 cursor-pointer items-start gap-2;
+    @apply text-sm/[18px] font-medium lg:mt-7 lg:items-center;
+  }
+
+  .car-offer__checkbox {
+    @apply mt-0.5 grid size-5 shrink-0 cursor-pointer appearance-none
+      place-items-center rounded-sm border border-offer-checkbox;
+    @apply checked:bg-offer-checkbox lg:mt-0
+      lg:checked:border-accent lg:checked:bg-accent;
+    @apply forced-colors:appearance-auto;
+  }
+
+  .car-offer__checkbox:checked::after {
+    content: "";
+    @apply h-[7px] w-1 rotate-45 border-r border-b border-white
+      forced-colors:hidden;
+  }
+
+  .car-offer__submit {
+    @apply mt-6 block w-full cursor-pointer rounded-xl bg-trims-accent px-6 py-3;
+    @apply text-center text-base/5 font-semibold;
+    @apply lg:mt-7 lg:rounded-[20px] lg:bg-accent lg:py-4 lg:text-lg/[22px] lg:font-bold;
+  }
+
+  .car-offer__checkbox,
+  .car-offer__submit {
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+  }
+
+  .car-offer__status:not(:empty) {
+    @apply mt-3 text-sm/[18px];
+  }
+
+  .car-offer__promo {
+    @apply relative ms-px -me-px min-h-[401px] overflow-clip rounded-2xl bg-panel px-6 pt-8;
+    @apply lg:mx-0 lg:-mt-[3px] lg:min-h-[431px] lg:px-10;
+  }
+
+  .car-offer__promo::before {
+    content: "";
+    @apply pointer-events-none absolute -end-[19px] bottom-[14px]
+      aspect-[291/214] w-[84.84%] max-w-[291px] rounded-[50%]
+      opacity-40 blur-[50px];
+    @apply lg:-end-5 lg:bottom-0 lg:aspect-[346/257]
+      lg:w-[73.77%] lg:max-w-[346px];
+
+    background: linear-gradient(
+      to bottom right,
+      var(--color-offer-glow-start) 0%,
+      var(--color-offer-glow-middle) 33%,
+      var(--color-offer-glow-light) 65%,
+      var(--color-offer-glow-end) 100%
+    );
+  }
+
+  .car-offer__promo-label {
+    @apply relative z-10 w-fit rounded-xl bg-offer-badge px-4 py-2.5
+      text-xl/6 font-medium text-white lg:w-[226px] lg:text-2xl/8;
+  }
+
+  .car-offer__illustration {
+    @apply absolute -end-[19px] bottom-[25px] aspect-[337/272] h-auto w-[98.25%] max-w-[337px];
+    @apply lg:-end-5 lg:bottom-[15px] lg:aspect-[402/323] lg:w-6/7 lg:max-w-[402px];
+  }
+
+  /* Банки-партнёры */
+
+  .car-banks {
+    @apply mt-[52px] lg:mt-[88px];
+  }
+
+  .car-banks__title {
+    @apply ms-px font-onder text-base/7 font-normal lg:ms-0 lg:leading-6;
+  }
+
+  .car-banks__list {
+    @apply -me-4 ms-[5px] mt-5 flex gap-[23px] overflow-x-auto pe-4;
+    @apply focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white;
+    @apply lg:mx-0 lg:mt-9 lg:flex-wrap lg:justify-between lg:gap-x-0 lg:gap-y-6 lg:overflow-visible lg:pe-0;
+  }
+
+  .car-banks__card {
+    @apply flex h-20 w-[214px] shrink-0 items-center justify-center rounded-xl bg-panel;
+
+    @variant lg {
+      width: calc(var(--bank-card-width, 214) * 100% / 1160);
+    }
+  }
+
+  .car-banks__card img {
+    @apply h-auto max-w-[calc(100%-24px)];
+  }
+
+  /* Блок о продаже автомобилей */
+
+  .car-sales {
+    @apply -me-[5px] ms-[5px] mt-[52px] grid grid-cols-1 gap-8;
+    @apply lg:-me-1 lg:ms-3 lg:mt-[88px] lg:gap-[26px];
+
+    @variant lg {
+      grid-template-columns: minmax(0, 760fr) minmax(0, 366fr);
+    }
+  }
+
+  .car-sales__card {
+    @apply rounded-[20px] bg-panel py-6 ps-5 pe-[18px] lg:px-5;
+  }
+
+  .car-sales__title {
+    @apply font-onder text-xs/6 font-normal tracking-[-0.02em] lg:text-sm/7;
+  }
+
+  .car-sales__description {
+    @apply mt-3 text-sm/[18px] font-normal lg:mt-5 lg:text-base/5;
+  }
+
+  .car-sales__toggle {
+    @apply mt-4 block min-h-11 w-full cursor-pointer rounded-xl bg-trims-accent px-6 py-3;
+    @apply text-center text-base/5 font-semibold text-white;
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+  }
+
+  .car-sales__photo {
+    @apply block aspect-[343/338] w-full rounded-[20px] object-cover;
+    @apply lg:aspect-[366/362];
+  }
+
+  /* Подвал */
+
+  .site-footer {
+    @apply mt-[52px] min-h-[600px] bg-panel bg-no-repeat;
+    background-image: url("./assets/footer-mark-mobile.svg");
+    background-position: right bottom;
+    background-size: min(357px, calc(100% - 18px)) auto;
+
+    @variant lg {
+      @apply mt-[92px] min-h-[305px];
+      background-image: url("./assets/footer-mark-desktop.svg");
+      background-position: min(calc(50% + 374px), calc(100% - 16px)) top;
+      background-size: min(604px, 42vw) auto;
+    }
+  }
+
+  .site-footer__inner {
+    @apply mx-auto max-w-[1196px] px-4 py-8 lg:py-7;
+  }
+
+  .site-footer__top {
+    @apply lg:flex lg:items-start lg:gap-5;
+  }
+
+  .site-footer__links {
+    @apply grid grid-flow-col grid-cols-2 grid-rows-2 gap-4;
+    @apply lg:mt-[3px] lg:flex;
+  }
+
+  .site-footer__link {
+    @apply relative flex items-center justify-center rounded-[20px] bg-page;
+    @apply px-3 py-1 text-sm/[18px] font-normal text-accent;
+    @apply lg:px-4 lg:py-2 lg:text-base/[22px] lg:font-semibold;
+  }
+
+  .site-footer__link::before {
+    content: "";
+    @apply absolute -inset-y-2 inset-x-0 lg:-inset-y-[3px];
+  }
+
+  .site-footer__logo,
+  .site-footer__link {
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+  }
+
+  .site-footer__details {
+    @apply mt-8 text-xs/4 lg:mt-10;
+  }
+
+  .site-footer__rights,
+  .site-footer__company {
+    @apply font-medium text-white/50;
+  }
+
+  .site-footer__company {
+    @apply mt-4 lg:mt-3;
+  }
+
+  .site-footer__disclaimer {
+    @apply mt-5 max-w-[1161px] font-light tracking-[-0.4px];
+    @apply lg:mt-3 lg:leading-[17px];
+  }
+
+  .site-footer__privacy {
+    @apply mt-6 hidden font-light tracking-[-0.4px] lg:block;
+  }
+
+  /* Шапка и мобильная навигация */
+
+  .site-header {
+    @apply mx-auto flex max-w-[1192px] items-start justify-between px-4;
+
+    @variant max-xl {
+      @apply flex-wrap;
+    }
+
+    @variant xl {
+      @apply items-center gap-[39px] pt-7;
+    }
+  }
+
+  .site-header__logo {
+    @apply mt-3;
+
+    @variant xl {
+      @apply mt-0 w-[69px];
+    }
+  }
+
+  .site-header__nav {
+    @variant max-xl {
+      @apply mt-2 w-full rounded-2xl bg-panel p-2;
+    }
+
+    @variant xl {
+      @apply flex-1;
+    }
+  }
+
+  .site-header__links {
+    @variant max-xl {
+      @apply grid gap-2;
+    }
+
+    @variant xl {
+      @apply flex items-center justify-between;
+    }
+  }
+
+  .site-header__link {
+    @apply flex items-center gap-2.5 rounded-[20px] bg-panel px-4 py-2;
+    @apply text-base leading-[22px] font-medium whitespace-nowrap text-white/[44%];
+
+    @variant max-xl {
+      @apply min-h-11 rounded-xl bg-page whitespace-normal text-white;
+    }
+  }
+
+  .site-header__actions {
+    @apply -me-2;
+  }
+
+  .site-header__actions a,
+  .site-header__actions button {
+    @apply grid size-10 place-items-center;
+  }
+
+  .site-header__actions a,
+  .site-header__menu-toggle,
+  .site-header__link {
+    @apply focus-visible:outline-2 focus-visible:outline-white;
+  }
+}

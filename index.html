@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Страница автомобиля</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&amp;family=Roboto:wght@600;700&amp;display=swap"
+    />
+    <link rel="stylesheet" href="./tailwind.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body class="car-page">
+    <header class="site-header">
+      <a class="site-header__logo shrink-0" href="./" aria-label="Главная">
+        <picture>
+          <source
+            media="(min-width: 80rem)"
+            srcset="./assets/logo-desktop.svg"
+            width="67"
+            height="39"
+          />
+          <img src="./assets/logo-mobile.svg" width="32" height="19" alt="" />
+        </picture>
+      </a>
+
+      <div class="site-header__actions flex xl:hidden">
+        <a href="tel:+74951202857" aria-label="Позвонить">
+          <img src="./assets/phone-mobile.svg" width="24" height="24" alt="" />
+        </a>
+        <button
+          class="site-header__menu-toggle"
+          type="button"
+          aria-label="Меню"
+          aria-controls="site-navigation"
+          aria-expanded="false"
+        >
+          <img src="./assets/menu.svg" width="24" height="24" alt="" />
+        </button>
+      </div>
+
+      <nav
+        class="site-header__nav hidden xl:block"
+        id="site-navigation"
+        aria-label="Главное меню"
+      >
+        <ul class="site-header__links" role="list">
+          <li><a class="site-header__link" href="#inventory">В наличии</a></li>
+          <li><a class="site-header__link" href="#credit">Автокредит</a></li>
+          <li><a class="site-header__link" href="#trade-in">Trade-in</a></li>
+          <li><a class="site-header__link" href="#contacts">Контакты</a></li>
+          <li class="grid gap-2 xl:flex xl:items-center xl:gap-4">
+            <a
+              class="site-header__link gap-2 leading-[20px]"
+              href="tel:+74951202857"
+            >
+              <img
+                src="./assets/phone-desktop.svg"
+                width="20"
+                height="20"
+                alt=""
+              />
+              +&nbsp;7&nbsp;(495)&nbsp;120-28-57
+            </a>
+            <a class="site-header__link gap-2" href="#contacts">
+              <img src="./assets/location.svg" width="20" height="20" alt="" />
+              г. Москва, ул. Перерва, 19, стр. 3
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main class="car-page__content">
+      <nav class="page-path" aria-label="Путь к странице">
+        <ol class="page-path__list">
+          <li>
+            <a class="page-path__link" href="./">Главная</a>
+          </li>
+          <li class="page-path__current">
+            <span class="page-path__separator" aria-hidden="true"></span>
+            <span aria-current="page">SOUEAST S06</span>
+          </li>
+        </ol>
+      </nav>
+      <section class="car-overview">
+        <div class="car-overview__photo">
+          <img
+            src="./assets/soueast-s06-white.png"
+            width="568"
+            height="300"
+            alt="Белый SOUEAST S06"
+          />
+        </div>
+
+        <div class="car-overview__details">
+          <h1 class="car-overview__title">SOUEAST S06</h1>
+          <dl class="car-overview__specs grid grid-cols-2">
+            <div class="car-overview__spec">
+              <dt>
+                <img
+                  class="car-overview__spec-icon"
+                  src="./assets/spec-speed.svg"
+                  width="20"
+                  height="20"
+                  alt=""
+                />
+                Скорость
+              </dt>
+              <dd>210 км/ч</dd>
+            </div>
+            <div class="car-overview__spec">
+              <dt>
+                <img
+                  class="car-overview__spec-icon"
+                  src="./assets/spec-acceleration.svg"
+                  width="20"
+                  height="20"
+                  alt=""
+                />
+                Разгон
+              </dt>
+              <dd>7.9 сек.</dd>
+            </div>
+            <div class="car-overview__spec">
+              <dt>
+                <img
+                  class="car-overview__spec-icon"
+                  src="./assets/spec-fuel.svg"
+                  width="20"
+                  height="20"
+                  alt=""
+                />
+                Расход
+              </dt>
+              <dd>9.9 л/100 км</dd>
+            </div>
+            <div class="car-overview__spec">
+              <dt>
+                <img
+                  class="car-overview__spec-icon"
+                  src="./assets/spec-power.svg"
+                  width="20"
+                  height="20"
+                  alt=""
+                />
+                Мощность
+              </dt>
+              <dd>249 л.с.</dd>
+            </div>
+          </dl>
+          <fieldset class="car-overview__colors">
+            <legend class="sr-only">Цвет кузова</legend>
+
+            <div class="car-overview__swatches">
+              <label class="car-overview__color">
+                <input
+                  class="sr-only"
+                  type="radio"
+                  name="car-color"
+                  value="white"
+                  checked
+                />
+                <span
+                  class="car-overview__swatch w-11 bg-car-white lg:w-[50px]"
+                ></span>
+                <span class="sr-only">Белый</span>
+              </label>
+              <label class="car-overview__color">
+                <input
+                  class="sr-only"
+                  type="radio"
+                  name="car-color"
+                  value="gray"
+                />
+                <span class="car-overview__swatch bg-car-gray"></span>
+                <span class="sr-only">Серый</span>
+              </label>
+              <label class="car-overview__color">
+                <input
+                  class="sr-only"
+                  type="radio"
+                  name="car-color"
+                  value="dark-green"
+                />
+                <span class="car-overview__swatch bg-car-dark-green"></span>
+                <span class="sr-only">Тёмно-зелёный</span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="car-overview__pricing">
+            <div class="car-overview__prices">
+              <p class="car-overview__old-price">
+                <span class="sr-only">Прежняя цена:</span>
+                <s>1&nbsp;408&nbsp;000&nbsp;₽</s>
+              </p>
+              <p class="car-overview__current-price">от 552&nbsp;000&nbsp;₽</p>
+            </div>
+
+            <a class="car-overview__credit-link underline" href="#credit">
+              В кредит от 10&nbsp;928&nbsp;₽/мес.
+            </a>
+          </div>
+
+          <a class="car-overview__offer-link" href="#offer">
+            Получить предложение
+          </a>
+        </div>
+      </section>
+      <section class="car-benefits" aria-labelledby="car-benefits-title">
+        <h2 id="car-benefits-title" class="sr-only">Выгоды при покупке</h2>
+
+        <ul class="car-benefits__list" tabindex="0">
+          <li class="car-benefits__card" id="credit" tabindex="-1">
+            <img
+              class="car-benefits__image car-benefits__image--credit"
+              src="./assets/benefit-credit.png"
+              width="70"
+              height="64"
+              alt=""
+            />
+            <div class="car-benefits__text">
+              <p class="car-benefits__name">Автокредит</p>
+              <p class="car-benefits__amount">- 116&nbsp;100&nbsp;₽</p>
+            </div>
+            <img
+              class="car-benefits__indicator"
+              src="./assets/benefit-indicator.png"
+              width="40"
+              height="40"
+              alt=""
+            />
+          </li>
+
+          <li class="car-benefits__card hidden lg:flex">
+            <img
+              class="car-benefits__image"
+              src="./assets/benefit-government.png"
+              width="57"
+              height="62"
+              alt=""
+            />
+            <div class="car-benefits__text">
+              <p class="car-benefits__name">Госпрограмма</p>
+              <p class="car-benefits__amount">- 116&nbsp;100&nbsp;₽</p>
+            </div>
+            <img
+              class="car-benefits__indicator"
+              src="./assets/benefit-indicator.png"
+              width="40"
+              height="40"
+              alt=""
+            />
+          </li>
+
+          <li class="car-benefits__card" id="trade-in" tabindex="-1">
+            <img
+              class="car-benefits__image"
+              src="./assets/benefit-trade-in.png"
+              width="63"
+              height="63"
+              alt=""
+            />
+            <div class="car-benefits__text">
+              <p class="car-benefits__name">Trade-In</p>
+              <p class="car-benefits__amount">- 116&nbsp;100&nbsp;₽</p>
+            </div>
+            <img
+              class="car-benefits__indicator"
+              src="./assets/benefit-indicator.png"
+              width="40"
+              height="40"
+              alt=""
+            />
+          </li>
+        </ul>
+      </section>
+      <section class="car-tabs" aria-label="Подробности об автомобиле">
+        <div
+          class="car-tabs__list"
+          role="tablist"
+          aria-label="Комплектации и характеристики"
+        >
+          <button
+            class="car-tabs__tab"
+            id="car-trims-tab"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="car-trims-panel"
+          >
+            Комплектации
+          </button>
+          <button
+            class="car-tabs__tab"
+            id="car-specs-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="car-specs-panel"
+            tabindex="-1"
+          >
+            Характеристики
+          </button>
+        </div>
+
+        <div
+          class="car-tabs__panel"
+          id="car-trims-panel"
+          role="tabpanel"
+          aria-labelledby="car-trims-tab"
+        >
+          <details class="car-trims" open>
+            <summary class="car-trims__summary">
+              <span class="car-trims__engine">
+                <span
+                  ><span class="max-lg:font-medium">2</span>,0&nbsp;л
+                  (231&nbsp;л.с.) 8AT</span
+                >
+              </span>
+              <span class="car-trims__meta block">
+                4 комплектации • от 5&nbsp;249&nbsp;999&nbsp;₽
+              </span>
+            </summary>
+
+            <ul class="car-trims__list">
+              <li class="car-trims__card">
+                <button
+                  class="car-trims__version"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="car-trim-gx-equipment"
+                >
+                  GX
+                </button>
+
+                <div class="car-trims__prices">
+                  <p class="car-trims__old-price">
+                    <span class="sr-only">Прежняя цена:</span>
+                    <s>6&nbsp;749&nbsp;999&nbsp;₽</s>
+                  </p>
+                  <p class="car-trims__current-price">
+                    от 5&nbsp;549&nbsp;999&nbsp;₽
+                  </p>
+                </div>
+
+                <p class="car-trims__monthly">от 46&nbsp;250&nbsp;₽/мес.</p>
+
+                <a class="car-trims__credit-link" href="#credit">
+                  <span class="lg:hidden">Купить в кредит</span>
+                  <span class="hidden lg:inline">В кредит</span>
+                </a>
+
+                <div
+                  class="car-trims__equipment"
+                  id="car-trim-gx-equipment"
+                  hidden
+                >
+                  <!-- Здесь будет оснащение GX -->
+                </div>
+              </li>
+              <li class="car-trims__card hidden lg:grid">
+                <button
+                  class="car-trims__version"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="car-trim-lounge-equipment"
+                >
+                  Лаунж (4 места)
+                </button>
+
+                <div class="car-trims__prices">
+                  <p class="car-trims__old-price">
+                    <span class="sr-only">Прежняя цена:</span>
+                    <s>6&nbsp;749&nbsp;999&nbsp;₽</s>
+                  </p>
+                  <p class="car-trims__current-price">
+                    от 5&nbsp;549&nbsp;999&nbsp;₽
+                  </p>
+                </div>
+
+                <p class="car-trims__monthly">от 46&nbsp;250&nbsp;₽/мес.</p>
+
+                <a class="car-trims__credit-link" href="#credit">В кредит</a>
+
+                <div
+                  class="car-trims__equipment"
+                  id="car-trim-lounge-equipment"
+                  hidden
+                >
+                  <!-- Здесь будет оснащение комплектации «Лаунж» -->
+                </div>
+              </li>
+              <li class="car-trims__card">
+                <button
+                  class="car-trims__version"
+                  type="button"
+                  aria-expanded="true"
+                  aria-controls="car-trim-gt-equipment"
+                >
+                  GT
+                </button>
+
+                <div class="car-trims__prices">
+                  <p class="car-trims__old-price">
+                    <span class="sr-only">Прежняя цена:</span>
+                    <s>6&nbsp;749&nbsp;999&nbsp;₽</s>
+                  </p>
+                  <p class="car-trims__current-price">
+                    от 5&nbsp;549&nbsp;999&nbsp;₽
+                  </p>
+                </div>
+
+                <p class="car-trims__monthly">от 46&nbsp;250&nbsp;₽/мес.</p>
+
+                <a class="car-trims__credit-link" href="#credit">
+                  <span class="lg:hidden">Купить в кредит</span>
+                  <span class="hidden lg:inline">В кредит</span>
+                </a>
+
+                <div
+                  class="car-trims__equipment lg:col-span-full"
+                  id="car-trim-gt-equipment"
+                >
+                  <h2 class="car-trims__equipment-title">
+                    Оснащение комплектации «GT»
+                  </h2>
+
+                  <div class="car-trims__equipment-groups">
+                    <section class="car-trims__equipment-group">
+                      <h3 class="car-trims__group-title">Интерьер</h3>
+                      <ul class="car-trims__feature-list" role="list">
+                        <li>7 мест</li>
+                        <li>Рулевое колесо с обогревом</li>
+                        <li>Датчики PM2,5</li>
+                        <li>Атмосферная смарт-подсветка салона</li>
+                        <li>
+                          Электрическая регулировка сиденья пассажира в 4
+                          направлениях
+                        </li>
+                        <li>
+                          Салонное зеркало заднего вида с автоматическим
+                          затемнением
+                        </li>
+                      </ul>
+                    </section>
+                    <section class="car-trims__equipment-group">
+                      <h3 class="car-trims__group-title">Экстерьер</h3>
+                      <ul class="car-trims__feature-list" role="list">
+                        <li>Шины 225/55 R18</li>
+                        <li>Светодиодные дневные ходовые огни</li>
+                        <li>Лобовое стекло с подогревом и звукоизоляцией</li>
+                        <li>Заднее стекло с подогревом</li>
+                        <li>Тонированные стекла второго и третьего рядов</li>
+                        <li>Секционная панорамная крыша</li>
+                        <li>Сдвижные двери с электроприводом</li>
+                      </ul>
+                    </section>
+
+                    <section class="car-trims__equipment-group">
+                      <h3 class="car-trims__group-title">Освещение</h3>
+                      <ul class="car-trims__feature-list" role="list">
+                        <li>
+                          Светодиодные фары (регулировка высоты + сигнализация о
+                          включенных фарах + функция «Проводи меня домой»)
+                        </li>
+                        <li>
+                          Головное освещение с функцией приветствия + система
+                          адаптивного управления дальним светом фар (ADB)
+                        </li>
+                      </ul>
+                    </section>
+                    <section class="car-trims__equipment-group">
+                      <h3 class="car-trims__group-title">Комфорт</h3>
+                      <ul class="car-trims__feature-list" role="list">
+                        <li>
+                          Боковые зеркала с функцией складывания и подогревом
+                        </li>
+                        <li>Датчик дождя</li>
+                        <li>Трехзонная система климат-контроля</li>
+                        <li>
+                          Электрический стояночный тормоз (EPB) с функцией
+                          автоматического удержания (Auto Hold)
+                        </li>
+                        <li>Ассистент удержания в полосе (LKA)</li>
+                        <li>
+                          Память положения боковых зеркал заднего вида + наклон
+                          боковых зеркал заднего вида при включении заднего хода
+                        </li>
+                        <li>
+                          Электропривод двери багажника с бесконтактным доступом
+                        </li>
+                        <li>
+                          Подстаканник в центральном подлокотнике переднего ряда
+                          с функцией подогрева и охлаждения
+                        </li>
+                      </ul>
+                    </section>
+                    <section class="car-trims__equipment-group hidden lg:block">
+                      <h3 class="car-trims__group-title">Экстерьер</h3>
+                      <ul
+                        class="car-trims__feature-list car-trims__feature-list--indented"
+                        role="list"
+                      >
+                        <li>Сиденье водителя с вентиляцией и подогревом</li>
+                        <li>
+                          Сиденье переднего пассажира с вентиляцией и подогревом
+                        </li>
+                        <li>
+                          Сиденья второго ряда с вентиляцией, подогревом и
+                          функцией массажа
+                        </li>
+                        <li>
+                          Ручная регулировка сидений второго ряда&nbsp;в 2
+                          направлениях (вперед и назад)
+                        </li>
+                        <li>
+                          Электропривод регулировки спинки сидений в 2
+                          направлениях
+                        </li>
+                        <li>
+                          Электропривод регулировки подножки в 2 направлениях
+                        </li>
+                        <li>
+                          Сиденья третьего ряда с ручной регулировкой в 4
+                          направлениях
+                        </li>
+                        <li>
+                          Подголовники передних сидений с ручной регулировкой в
+                          2 направлениях
+                        </li>
+                        <li>
+                          Подголовники сидений второго ряда с ручной
+                          регулировкой в 4 направлениях
+                        </li>
+                        <li>
+                          Подголовники сидений третьего ряда с ручной
+                          регулировкой в 2 направлениях
+                        </li>
+                        <li>
+                          Сиденья третьего ряда, складывающиеся в соотношении
+                          40/60
+                        </li>
+                        <li>
+                          Подножки второго ряда с подсветкой и функцией
+                          приветствия
+                        </li>
+                        <li>
+                          Электропривод регулировки сиденья водителя в 12
+                          направлениях
+                        </li>
+                        <li>
+                          Память положения сиденья водителя (с функцией
+                          комфортного доступа)
+                        </li>
+                        <li>
+                          Центральный подлокотник для сидений третьего ряда
+                        </li>
+                        <li>
+                          Сиденья третьего ряда с креплением для детского
+                          сиденья ISOFIX (1 шт.)
+                        </li>
+                      </ul>
+                    </section>
+
+                    <section class="car-trims__equipment-group hidden lg:block">
+                      <h3 class="car-trims__group-title">Освещение</h3>
+                      <ul class="car-trims__feature-list" role="list">
+                        <li>
+                          Светодиодные фары (регулировка высоты + сигнализация о
+                          включенных фарах + функция «Проводи меня домой»)
+                        </li>
+                        <li>
+                          Головное освещение с функцией приветствия + система
+                          адаптивного управления дальним светом фар (ADB)
+                        </li>
+                      </ul>
+                    </section>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </details>
+        </div>
+        <div
+          class="car-tabs__panel"
+          id="car-specs-panel"
+          role="tabpanel"
+          aria-labelledby="car-specs-tab"
+          tabindex="0"
+          hidden
+        >
+          <table class="car-specs">
+            <caption class="sr-only">
+              Характеристики SOUEAST S06
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Характеристика</th>
+                <th scope="col">2,0&nbsp;л (231&nbsp;л.с.) 8AT</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Длина</th>
+                <td>5212</td>
+              </tr>
+              <tr>
+                <th scope="row">Ширина</th>
+                <td>1893</td>
+              </tr>
+              <tr>
+                <th scope="row">Высота</th>
+                <td>1823</td>
+              </tr>
+              <tr>
+                <th scope="row">Колесная база, мм</th>
+                <td>3070</td>
+              </tr>
+              <tr>
+                <th scope="row">Передняя колея колес, мм</th>
+                <td>1628</td>
+              </tr>
+              <tr>
+                <th scope="row">Задняя колея колес, мм</th>
+                <td>1638</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span
+                    class="max-lg:inline-block max-lg:max-w-[190px] max-lg:align-top"
+                  >
+                    Минимальный объем багажного отделения, л
+                  </span>
+                </th>
+                <td>516</td>
+              </tr>
+              <tr>
+                <th scope="row">Объем топливного бака, л</th>
+                <td>65</td>
+              </tr>
+              <tr>
+                <th scope="row">Передняя подвеска</th>
+                <td>
+                  <span
+                    class="max-lg:inline-block max-lg:max-w-[133px] max-lg:align-top max-lg:text-left"
+                  >
+                    Независимая, типа McPherson
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Задняя подвеска</th>
+                <td>Многорычажная</td>
+              </tr>
+              <tr>
+                <th scope="row">Объем двигателя, л</th>
+                <td>2</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  Рабочий объем двигателя,
+                  <span
+                    class="min-[375px]:max-lg:inline-block min-[375px]:max-lg:w-0 min-[375px]:max-lg:whitespace-nowrap"
+                    >см3</span
+                  >
+                </th>
+                <td>1991</td>
+              </tr>
+              <tr>
+                <th scope="row">Тип двигателя</th>
+                <td>Бензин</td>
+              </tr>
+              <tr>
+                <th scope="row">Коробка передач</th>
+                <td>Автоматическая</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section
+        class="car-inventory hidden lg:block"
+        id="inventory"
+        aria-labelledby="car-inventory-title"
+      >
+        <h2 class="car-inventory__title" id="car-inventory-title">
+          SOUEAST S06 в наличии
+        </h2>
+        <ul class="car-inventory__list" role="list">
+          <li class="car-inventory__card">
+            <img
+              class="car-inventory__photo"
+              src="assets/inventory-s06-front.png"
+              alt="SOUEAST S06, вид спереди сбоку"
+              loading="lazy"
+            />
+            <div class="car-inventory__body">
+              <h3 class="car-inventory__name">SOUEAST S06</h3>
+              <p class="car-inventory__details">
+                1.5 л. 177 л.с. Роботизированная
+              </p>
+              <p class="car-inventory__price">от 1&nbsp;599&nbsp;000 руб</p>
+              <a class="car-inventory__payment underline" href="#credit">
+                В кредит от 10&nbsp;928 ₽/мес.
+              </a>
+              <a class="car-inventory__credit-link" href="#credit">
+                Купить в кредит
+              </a>
+            </div>
+          </li>
+          <li class="car-inventory__card">
+            <img
+              class="car-inventory__photo"
+              src="assets/inventory-s06-front-straight.png"
+              alt="SOUEAST S06, вид прямо спереди"
+              loading="lazy"
+            />
+            <div class="car-inventory__body">
+              <h3 class="car-inventory__name">SOUEAST S06</h3>
+              <p class="car-inventory__details">
+                1.5 л. 177 л.с. Роботизированная
+              </p>
+              <p class="car-inventory__price">от 1&nbsp;599&nbsp;000 руб</p>
+              <a class="car-inventory__payment underline" href="#credit">
+                В кредит от 10&nbsp;928 ₽/мес.
+              </a>
+              <a class="car-inventory__credit-link" href="#credit">
+                Купить в кредит
+              </a>
+            </div>
+          </li>
+
+          <li class="car-inventory__card">
+            <img
+              class="car-inventory__photo"
+              src="assets/inventory-s06-rear.png"
+              alt="SOUEAST S06, вид сзади под углом"
+              loading="lazy"
+            />
+            <div class="car-inventory__body">
+              <h3 class="car-inventory__name">SOUEAST S06</h3>
+              <p class="car-inventory__details">
+                1.5 л. 177 л.с. Роботизированная
+              </p>
+              <p class="car-inventory__price">от 1&nbsp;599&nbsp;000 руб</p>
+              <a class="car-inventory__payment underline" href="#credit">
+                В кредит от 10&nbsp;928 ₽/мес.
+              </a>
+              <a class="car-inventory__credit-link" href="#credit">
+                Купить в кредит
+              </a>
+            </div>
+          </li>
+
+          <li class="car-inventory__card">
+            <img
+              class="car-inventory__photo"
+              src="assets/inventory-s06-interior.png"
+              alt="Салон SOUEAST S06 с рулём и приборной панелью"
+              loading="lazy"
+            />
+            <div class="car-inventory__body">
+              <h3 class="car-inventory__name">SOUEAST S06</h3>
+              <p class="car-inventory__details">
+                1.5 л. 177 л.с. Роботизированная
+              </p>
+              <p class="car-inventory__price">от 1&nbsp;599&nbsp;000 руб</p>
+              <a class="car-inventory__payment underline" href="#credit">
+                В кредит от 10&nbsp;928 ₽/мес.
+              </a>
+              <a class="car-inventory__credit-link" href="#credit">
+                Купить в кредит
+              </a>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section class="car-offer" id="offer" aria-labelledby="car-offer-title">
+        <h2 class="car-offer__title" id="car-offer-title">Оставьте заявку</h2>
+
+        <div class="car-offer__layout">
+          <div class="car-offer__form-panel">
+            <h3 class="car-offer__subtitle">
+              Рассчитаем покупку под ваш бюджет
+            </h3>
+            <p class="car-offer__description">
+              Подберем автомобиль, рассчитаем кредит,
+              <span class="xl:-ms-px">оценим ваш автомобиль</span>
+              <br />
+              в трейд-ин и ответим на все вопросы.
+            </p>
+            <form class="car-offer__form" method="post">
+              <label class="sr-only" for="car-offer-name">ФИО</label>
+              <input
+                class="car-offer__input"
+                id="car-offer-name"
+                name="fullName"
+                type="text"
+                autocomplete="name"
+                placeholder="ФИО"
+                required
+              />
+
+              <label class="sr-only" for="car-offer-phone">
+                Ваш номер телефона
+              </label>
+              <input
+                class="car-offer__input"
+                id="car-offer-phone"
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                placeholder="Ваш номер телефона"
+                required
+              />
+              <label class="car-offer__consent">
+                <input
+                  class="car-offer__checkbox"
+                  type="checkbox"
+                  name="consent"
+                  required
+                />
+                <span
+                  >Я согласен с политикой обработки персональных данных</span
+                >
+              </label>
+
+              <button class="car-offer__submit" type="submit">
+                Получить предложение
+              </button>
+              <p class="car-offer__status" role="status"></p>
+            </form>
+          </div>
+
+          <div class="car-offer__promo min-w-0">
+            <p class="car-offer__promo-label">С нами выгодно!</p>
+            <img
+              class="car-offer__illustration"
+              src="assets/offer-illustration.png"
+              alt=""
+              width="402"
+              height="323"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+      <section class="car-banks" aria-labelledby="car-banks-title">
+        <h2 class="car-banks__title" id="car-banks-title">Банки-партнёры</h2>
+
+        <ul
+          class="car-banks__list"
+          role="list"
+          aria-label="Банки-партнёры"
+          tabindex="0"
+        >
+          <li class="car-banks__card max-lg:hidden [--bank-card-width:213]">
+            <img
+              src="assets/bank-vtb.svg"
+              alt="ВТБ"
+              width="112"
+              height="40"
+              loading="lazy"
+            />
+          </li>
+          <li class="car-banks__card">
+            <img
+              src="assets/bank-absolut.svg"
+              alt="Абсолют Банк"
+              width="133"
+              height="40"
+              loading="lazy"
+            />
+          </li>
+          <li class="car-banks__card">
+            <img
+              src="assets/bank-sber.svg"
+              alt="Сбер"
+              width="143"
+              height="40"
+              loading="lazy"
+            />
+          </li>
+          <li class="car-banks__card max-lg:hidden">
+            <img
+              src="assets/bank-gazprombank.svg"
+              alt="Газпромбанк"
+              width="190"
+              height="40"
+              loading="lazy"
+            />
+          </li>
+          <li class="car-banks__card max-lg:hidden">
+            <img
+              src="assets/bank-rosbank.svg"
+              alt="Росбанк"
+              width="167"
+              height="40"
+              loading="lazy"
+            />
+          </li>
+          <li class="car-banks__card max-lg:hidden [--bank-card-width:379]">
+            <img
+              src="assets/bank-sovcombank.svg"
+              alt="Совкомбанк"
+              width="310"
+              height="40"
+              loading="lazy"
+            />
+          </li>
+          <li class="car-banks__card max-lg:hidden [--bank-card-width:258]">
+            <img
+              src="assets/bank-alfa.svg"
+              alt="Альфа-Банк"
+              width="198"
+              height="40"
+              loading="lazy"
+            />
+          </li>
+          <li class="car-banks__card max-lg:hidden [--bank-card-width:260]">
+            <img
+              src="assets/bank-otp.svg"
+              alt="ОТП Банк"
+              width="200"
+              height="40"
+              loading="lazy"
+            />
+          </li>
+          <li class="car-banks__card max-lg:hidden [--bank-card-width:184]">
+            <img
+              src="assets/bank-tbank.svg"
+              alt="Т-Банк"
+              width="130"
+              height="40"
+              loading="lazy"
+            />
+          </li>
+          <li class="car-banks__card max-lg:hidden [--bank-card-width:379]">
+            <img
+              src="assets/bank-expobank.svg"
+              alt="Экспобанк"
+              width="269"
+              height="30"
+              loading="lazy"
+            />
+          </li>
+          <li class="car-banks__card max-lg:hidden [--bank-card-width:380]">
+            <img
+              src="assets/bank-zenit.svg"
+              alt="Банк Зенит"
+              width="120"
+              height="37"
+              loading="lazy"
+            />
+          </li>
+          <li class="car-banks__card max-lg:hidden [--bank-card-width:347]">
+            <img
+              src="assets/bank-loko.svg"
+              alt="ЛокоБанк"
+              width="147"
+              height="39"
+              loading="lazy"
+            />
+          </li>
+          <li class="car-banks__card max-lg:hidden [--bank-card-width:558]">
+            <img
+              src="assets/bank-bystrobank.svg"
+              alt="БыстроБанк"
+              width="253"
+              height="44"
+              loading="lazy"
+            />
+          </li>
+          <li class="car-banks__card max-lg:hidden [--bank-card-width:558]">
+            <img
+              src="assets/bank-primsotsbank.svg"
+              alt="ПримСоцБанк"
+              width="233"
+              height="38"
+              loading="lazy"
+            />
+          </li>
+          <li class="car-banks__card max-lg:hidden [--bank-card-width:368]">
+            <img
+              src="assets/bank-uralsib.svg"
+              alt="Уралсиб"
+              width="203"
+              height="39"
+              loading="lazy"
+            />
+          </li>
+          <li class="car-banks__card max-lg:hidden [--bank-card-width:368]">
+            <img
+              src="assets/bank-atb.svg"
+              alt="АТБ"
+              width="106"
+              height="37"
+              loading="lazy"
+            />
+          </li>
+          <li class="car-banks__card max-lg:hidden [--bank-card-width:368]">
+            <img
+              src="assets/bank-credit-europe.svg"
+              alt="Кредит Европа Банк"
+              width="297"
+              height="35"
+              loading="lazy"
+            />
+          </li>
+        </ul>
+      </section>
+      <section class="car-sales" aria-labelledby="car-sales-title">
+        <div class="car-sales__card">
+          <h2 class="car-sales__title" id="car-sales-title">
+            Продажа новых и подержанных автомобилей в Москве
+          </h2>
+          <p class="car-sales__description">
+            Автосалон предлагает купить новые автомобили и авто в Москве с
+            прозрачными условиями сделки и официальной проверкой транспортных
+            средств. В каталоге представлены популярные модели различных брендов
+            — от компактных городских автомобилей и экономичных седанов до
+            современных кроссоверов, внедорожников и семейных минивэнов. Каждый
+            автомобиль проходит комплексную техническую диагностику, проверку
+            юридической чистоты, анализ истории эксплуатации и предпродажную
+            подготовку.
+            <span id="car-sales-more">
+              Благодаря этому покупатели могут подобрать надежный автомобиль для
+              повседневной езды по городу, поездок на дальние расстояния или
+              коммерческого использования.
+            </span>
+          </p>
+          <button
+            class="car-sales__toggle lg:hidden"
+            type="button"
+            aria-controls="car-sales-more"
+            aria-expanded="true"
+            hidden
+          >
+            Свернуть
+          </button>
+        </div>
+
+        <picture>
+          <source
+            media="(min-width: 64rem)"
+            srcset="assets/car-sales-dashboard-desktop.png"
+          />
+          <img
+            class="car-sales__photo"
+            src="assets/car-sales-dashboard-mobile.png"
+            alt=""
+            width="343"
+            height="338"
+            loading="lazy"
+          />
+        </picture>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__top">
+          <a
+            class="site-footer__logo hidden w-[76px] shrink-0 lg:block"
+            href="./"
+            aria-label="Главная"
+          >
+            <img src="assets/footer-logo.svg" alt="" width="74" height="43" />
+          </a>
+
+          <nav aria-label="Навигация в подвале">
+            <ul class="site-footer__links" role="list">
+              <li>
+                <a class="site-footer__link" href="#inventory">В наличии</a>
+              </li>
+              <li>
+                <a class="site-footer__link" href="#credit">Автокредит</a>
+              </li>
+              <li>
+                <a class="site-footer__link" href="#trade-in">Trade-in</a>
+              </li>
+              <li>
+                <a class="site-footer__link" href="#contacts">Контакты</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+        <div class="site-footer__details">
+          <p class="site-footer__rights">Все права защищены</p>
+          <p class="site-footer__company">
+            ООО Ведьмин дом, вл. 24, корп.3 ОГРН 11769520105554480 ИНН
+            <span class="underline">6950207759</span>
+          </p>
+          <p class="site-footer__disclaimer">
+            Производитель сохраняет за собой исключительное право в любое время
+            вносить дополнения, изменения, обновления в информацию о параметрах
+            продукта, конфигурации, материалы, цвета и в другую информацию о
+            транспортном средстве без предварительного уведомления. Приобретение
+            любой продукции&nbsp; осуществляется в соответствии с условиями
+            индивидуального договора купли-продажи. Представленное изображение,
+            цвет, технические характеристики и комплектация автомобилей могут
+            отличаться от реализуемого. Упоминаемое оборудование может быть
+            опциональным.
+            <br />
+            Не является публичной офертой.
+          </p>
+          <p class="site-footer__privacy">Политика конфиденциальности</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
